@@ -1,73 +1,3 @@
-# HyperHand
-
-A system enhancement module for **HyperOS 3 / 4**: **enhanced one-handed mode, launcher menu slide-select, volume key mapping**.
-It only touches the trigger and interaction layers — no system files are modified, no APKs are replaced, and disabling the module restores stock behaviour.
-
-## Demos
-
-Recorded on a real device; the black dot shows the finger touch position:
-
-| One-handed mode | Launcher menu slide-select |
-|---|---|
-| ![One-handed mode](screenshots/onehand-demo.gif) | ![Launcher menu slide-select](screenshots/slide-demo.gif) |
-
-## Features
-
-- **One-handed mode enhancement**: enlarges the bottom trigger area and makes it customisable (extends to the top of the dock by default);
-  three sensitivity presets (Natural / Sensitive / Anti-mistouch); fast-swipe and slow-pull detection; blurred wallpaper background;
-  swipe in the blurred area to pull down notifications / control centre and exit automatically; shrink/restore animation duration and curve configurable; no conflict with page scrolling.
-- **Launcher menu slide-select**: after long-pressing an icon, keep your finger down and slide to the target menu item — lift to select;
-  works whether the menu opens above or below the icon, the icon stays still, and the hit item shows a pressed state plus the same haptic as the system.
-- **Volume key mapping**: map volume up / down short, long, double and repeated presses to next / previous / play / pause / volume up / volume down;
-  rules can be limited by foreground app, playback state, lock screen, charging, etc., support active hours (All day / Day only / Night only / Custom range, where day and night follow local sunrise and sunset), and use three priority levels (High / Medium / Low); rules and editor pages are built with Miuix OS4 glass components, with long-press copy / edit / delete.
-- **Others**: four-condition activation check (HyperOS 3 / 4 + libxposed API 102 + module enabled + all three scopes selected and active);
-  light / dark / aurora / pure black modes; two floating navigation bar styles; log export and clear; Simplified Chinese / Traditional Chinese / English.
-
-## Screenshots
-
-| Overview | One-handed mode · Slide-select | Volume key mapping |
-|---|---|---|
-| ![Overview](screenshots/overview-light.png) | ![One-handed mode and slide-select settings](screenshots/slide-light.png) | ![New key-mapping rule](screenshots/keymap-light.png) |
-
-## Requirements
-
-| Item | Requirement |
-|---|---|
-| System | **HyperOS 3 / 4** (Android 16 / 17); other systems show a red "Unsupported system" card |
-| Framework | A framework supporting **libxposed API 102** (Vector 2.x / recent LSPosed); LSPosed 1.9.x (API 101) is not supported |
-| Scopes | All three must be selected: `system` (key mapping), `com.android.systemui` (one-handed mode), `com.miui.home` (launcher slide-select) |
-| Root | Not required for daily use; Root access is needed for "Restart scopes" and reading the LSPosed config |
-| Tested on | Xiaomi 14 (23127PN0CC) · HyperOS 4 `4.0.2.0.XNCCNXM.D02` (Android 17) · launcher `RELEASE-8.01.03.343-261102-12071722-R`; also verified on HyperOS 3 `OS3.0.305.0.WNCCNXM` (Android 16) |
-
-> Other Xiaomi / Redmi devices should work in principle, but different class or method names may make hooks fail silently (no crash). Test at your own risk. Foldables and tablets are untested.
-
-## Installation
-
-1. Download and install the APK, enable **HyperHand** in Vector / LSPosed, and select all three scopes:
-   `system`, `com.android.systemui`, `com.miui.home`.
-2. Restart the system framework / SystemUI / launcher (or reboot the device).
-3. Open the app — a green "Module active" card means it is ready; after upgrading, use "Restart all" from the top-right menu on the Overview page.
-
-## Credits
-
-UI and implementation inspired by: [Miuix](https://github.com/compose-miuix-ui/miuix) ·
-[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) ·
-[LiquidDemo](https://github.com/zPan2327/LiquidDemo) ·
-[KernelSU](https://github.com/tiann/KernelSU) ·
-[SonyPods](https://github.com/Mercury000/SonyPods) ·
-[libxposed API](https://github.com/libxposed/api)
-
-## Source & documentation
-
-Source: <https://github.com/zPan2327/HyperHand> ·
-Usage guide: [docs/USAGE.md](https://github.com/zPan2327/HyperHand/blob/main/docs/USAGE.md) ·
-Changelog: [CHANGELOG.md](https://github.com/zPan2327/HyperHand/blob/main/CHANGELOG.md)
-
-## License
-
-[MIT](https://github.com/zPan2327/HyperHand/blob/main/LICENSE)
-
----
 
 # HyperHand（简体中文）
 
@@ -134,6 +64,78 @@ Changelog: [CHANGELOG.md](https://github.com/zPan2327/HyperHand/blob/main/CHANGE
 源码：<https://github.com/zPan2327/HyperHand> ·
 使用说明：[docs/USAGE.md](https://github.com/zPan2327/HyperHand/blob/main/docs/USAGE.md) ·
 更新记录：[CHANGELOG.md](https://github.com/zPan2327/HyperHand/blob/main/CHANGELOG.md)
+
+## License
+
+[MIT](https://github.com/zPan2327/HyperHand/blob/main/LICENSE)
+
+
+---
+
+# HyperHand
+
+A system enhancement module for **HyperOS 3 / 4**: **enhanced one-handed mode, launcher menu slide-select, volume key mapping**.
+It only touches the trigger and interaction layers — no system files are modified, no APKs are replaced, and disabling the module restores stock behaviour.
+
+## Demos
+
+Recorded on a real device; the black dot shows the finger touch position:
+
+| One-handed mode | Launcher menu slide-select |
+|---|---|
+| ![One-handed mode](screenshots/onehand-demo.gif) | ![Launcher menu slide-select](screenshots/slide-demo.gif) |
+
+## Features
+
+- **One-handed mode enhancement**: enlarges the bottom trigger area and makes it customisable (extends to the top of the dock by default);
+  three sensitivity presets (Natural / Sensitive / Anti-mistouch); fast-swipe and slow-pull detection; blurred wallpaper background;
+  swipe in the blurred area to pull down notifications / control centre and exit automatically; shrink/restore animation duration and curve configurable; no conflict with page scrolling.
+- **Launcher menu slide-select**: after long-pressing an icon, keep your finger down and slide to the target menu item — lift to select;
+  works whether the menu opens above or below the icon, the icon stays still, and the hit item shows a pressed state plus the same haptic as the system.
+- **Volume key mapping**: map volume up / down short, long, double and repeated presses to next / previous / play / pause / volume up / volume down;
+  rules can be limited by foreground app, playback state, lock screen, charging, etc., support active hours (All day / Day only / Night only / Custom range, where day and night follow local sunrise and sunset), and use three priority levels (High / Medium / Low); rules and editor pages are built with Miuix OS4 glass components, with long-press copy / edit / delete.
+- **Others**: four-condition activation check (HyperOS 3 / 4 + libxposed API 102 + module enabled + all three scopes selected and active);
+  light / dark / aurora / pure black modes; two floating navigation bar styles; log export and clear; Simplified Chinese / Traditional Chinese / English.
+
+## Screenshots
+
+| Overview | One-handed mode · Slide-select | Volume key mapping |
+|---|---|---|
+| ![Overview](screenshots/overview-light.png) | ![One-handed mode and slide-select settings](screenshots/slide-light.png) | ![New key-mapping rule](screenshots/keymap-light.png) |
+
+## Requirements
+
+| Item | Requirement |
+|---|---|
+| System | **HyperOS 3 / 4** (Android 16 / 17); other systems show a red "Unsupported system" card |
+| Framework | A framework supporting **libxposed API 102** (Vector 2.x / recent LSPosed); LSPosed 1.9.x (API 101) is not supported |
+| Scopes | All three must be selected: `system` (key mapping), `com.android.systemui` (one-handed mode), `com.miui.home` (launcher slide-select) |
+| Root | Not required for daily use; Root access is needed for "Restart scopes" and reading the LSPosed config |
+| Tested on | Xiaomi 14 (23127PN0CC) · HyperOS 4 `4.0.2.0.XNCCNXM.D02` (Android 17) · launcher `RELEASE-8.01.03.343-261102-12071722-R`; also verified on HyperOS 3 `OS3.0.305.0.WNCCNXM` (Android 16) |
+
+> Other Xiaomi / Redmi devices should work in principle, but different class or method names may make hooks fail silently (no crash). Test at your own risk. Foldables and tablets are untested.
+
+## Installation
+
+1. Download and install the APK, enable **HyperHand** in Vector / LSPosed, and select all three scopes:
+   `system`, `com.android.systemui`, `com.miui.home`.
+2. Restart the system framework / SystemUI / launcher (or reboot the device).
+3. Open the app — a green "Module active" card means it is ready; after upgrading, use "Restart all" from the top-right menu on the Overview page.
+
+## Credits
+
+UI and implementation inspired by: [Miuix](https://github.com/compose-miuix-ui/miuix) ·
+[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) ·
+[LiquidDemo](https://github.com/zPan2327/LiquidDemo) ·
+[KernelSU](https://github.com/tiann/KernelSU) ·
+[SonyPods](https://github.com/Mercury000/SonyPods) ·
+[libxposed API](https://github.com/libxposed/api)
+
+## Source & documentation
+
+Source: <https://github.com/zPan2327/HyperHand> ·
+Usage guide: [docs/USAGE.md](https://github.com/zPan2327/HyperHand/blob/main/docs/USAGE.md) ·
+Changelog: [CHANGELOG.md](https://github.com/zPan2327/HyperHand/blob/main/CHANGELOG.md)
 
 ## License
 

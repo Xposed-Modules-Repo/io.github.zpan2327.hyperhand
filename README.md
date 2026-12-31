@@ -21,6 +21,14 @@
 |---|---|---|
 | ![概览](screenshots/overview-light.png) | ![单手模式与滑选设置](screenshots/slide-light.png) | ![新建按键映射规则](screenshots/keymap-light.png) |
 
+## 动图演示
+
+真机实录，黑点为手指触点：
+
+| 单手模式增强 | 快捷菜单滑选 |
+|---|---|
+| ![单手模式增强](screenshots/onehand-demo.gif) | ![快捷菜单滑选](screenshots/slide-demo.gif) |
+
 ## 支持环境
 
 | 项目 | 要求 |

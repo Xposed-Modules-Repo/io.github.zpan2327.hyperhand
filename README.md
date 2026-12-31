@@ -1,99 +1,60 @@
 # HyperHand
 
-HyperOS 系统增强模块，提供三组功能：音量键映射、底部下滑单手模式、桌面快捷菜单滑选。
-只改触发与交互层，系统原有的动画、布局、窗口行为保持不变。适配小米 14 / HyperOS 3（Android 16）。
+为 **HyperOS 3 / 4** 打造的系统增强模块：**单手模式增强、桌面快捷菜单滑选、音量键映射**。
+只改触发与交互层，不改系统文件、不替换 APK，停用模块即恢复原状。
 
 ## 功能
 
-### 智能按键映射
-
-把音量上/下键的短按、长按、双击、连按分别映射到下一首、上一首、播放暂停、音量等动作。
-一条规则由触发方式、状态条件（前台应用、播放状态、锁屏、屏幕方向）、动作三部分组成，
-多个条件可按「全部满足 / 任一满足」组合；规则之间按优先级匹配，四种按压方式分别找规则。
-四种动作都设为「保持原功能」时整条事件透传，系统音量照常响应。
-
-需要勾选 `system` 作用域。跨进程配置通过 `Settings.Global` 传递，首次使用会请求
-`WRITE_SECURE_SETTINGS` 授权（需 root 执行一次 `pm grant`）。应用列表存磁盘快照并后台刷新，
-图标懒加载，选择时可把已选应用置顶并标注推荐应用。
-
-### 单手模式增强
-
-系统入口是屏幕最底部 25dp 的窄条。模块把触发区放大（默认 56dp，可调），支持宽度裁切与左右偏置，
-提供自然 / 灵敏 / 防误触三档识别，处理与下拉通知、控制中心的手势冲突。
-缩小动画时长与曲线、模糊壁纸背景、模糊区下滑拉面板都可以单独调；
-常用项放在卡片首层，识别阈值、触发区几何、动效与算法常量收在「显示高级参数」里。
-调用的是系统自己的 `OneHandedController.startOneHanded()`，退出方式与原生一致。
-
-### 桌面快捷菜单滑选
-
-长按桌面图标弹出菜单后手指不松开，直接滑到目标项抬手选中；菜单在上方或下方都可用，
-图标不会跟着移动。命中项是浅灰按压态加系统同款震动。
+- **单手模式增强**：放大底部触发区并开放自定义（默认延伸至 Dock 上沿）；自然 / 灵敏 / 防误触三档；
+  快甩与慢拉双路径判定；模糊壁纸背景；在模糊区下滑可直接拉出通知 / 控制中心并自动退出；
+  缩小与恢复动画的时长、曲线可调；不与页面滚动冲突。
+- **快捷菜单滑选**：桌面长按图标弹出菜单后不松手，直接滑到目标菜单项、抬手即选中；
+  菜单在上方或下方都可用，图标不动，命中项有按压态与系统同款震动。
+- **音量键映射**：把音量上 / 下键的短按、长按、双击、连按映射为上一首、下一首、播放 / 暂停等动作；
+  可按前台应用、播放状态、锁屏、屏幕方向等条件生效，规则按优先级匹配，其余情况照常走系统音量。
+- **其他**：四条件激活检测（HyperOS 3 / 4 + libxposed API 102 + 模块已启用 + 三个作用域全部勾选生效）；
+  浅色 / 深色 / 流光溢彩 / 极黑模式；两种悬浮底栏；日志导出与清除；简体中文 / 繁體中文 / English。
 
 ## 截图
 
-浅色（默认）：
-
-| 概览 | 快捷菜单滑选 | 关于 |
+| 概览 | 单手模式增强 · 快捷菜单滑选 | 音量键映射 |
 |---|---|---|
-| ![概览](screenshots/overview-light.png) | ![滑选设置](screenshots/slide-light.png) | ![关于](screenshots/about-light.png) |
+| ![概览](screenshots/overview-light.png) | ![单手模式与滑选设置](screenshots/slide-light.png) | ![新建按键映射规则](screenshots/keymap-light.png) |
 
-<details><summary>深色模式</summary>
+## 支持环境
 
-| 概览 | 快捷菜单滑选 | 关于 |
-|---|---|---|
-| ![概览](screenshots/overview-dark.png) | ![滑选设置](screenshots/slide-dark.png) | ![关于](screenshots/about-dark.png) |
+| 项目 | 要求 |
+|---|---|
+| 系统 | **HyperOS 3 / 4**（Android 16 / 17）；其他系统显示红色「不支持的系统」 |
+| 框架 | 支持 **libxposed API 102** 的框架（Vector 2.x / 新版 LSPosed）；LSPosed 1.9.x（API 101）不可用 |
+| 作用域 | 需全部勾选：`system`（按键映射）、`com.android.systemui`（单手模式）、`com.miui.home`（桌面滑选） |
+| Root | 日常使用不需要；「重启作用域」与读取 LSPosed 配置需要 Root 授权 |
+| 测试环境 | Xiaomi 14（23127PN0CC）· HyperOS 4 `4.0.2.0.XNCCNXM.D02`（Android 17）· 系统桌面 `RELEASE-8.01.03.343-261102-12071722-R`；另在 HyperOS 3 `OS3.0.305.0.WNCCNXM`（Android 16）验证 |
 
-</details>
+> 其他小米 / 红米机型理论上可用，但系统类名或方法名不同会让钩子静默失效（不会崩溃），请自行测试；折叠屏与平板未验证。
 
 ## 安装
 
-从 [Releases](../../releases) 下载 `HyperHand.apk` 安装，在 Vector / 新版 LSPosed 中启用模块。
+1. 下载 APK 安装，在 Vector / LSPosed 中启用 **HyperHand**，并勾选全部三个作用域：
+   `system`、`com.android.systemui`、`com.miui.home`。
+2. 重启系统框架 / 系统界面 / 桌面（或重启手机）。
+3. 打开 App，看到绿色「模块已激活」即可使用；升级后可在概览页右上角菜单点「全部重启」。
 
-作用域勾选：
+## 引用
 
-- `system`（system_server）：智能按键映射必需
-- `com.android.systemui`：单手模式、状态栏手势
-- `com.miui.home`：桌面图标快捷菜单、单手模式
-
-需要支持 libxposed API 102 的框架（Vector / 新版 LSPosed），以及 Android 16 / HyperOS 3。
-不修改系统文件、不替换 APK，OTA 不受影响，停用模块即恢复原状。
-
-> 本模块**只在小米 14（houji / Android 16 / HyperOS 3）上实测过**。其他小米 / 红米系机型
-> 理论上都可以使用，但不同机型的系统类名或方法名可能不同，钩子会静默失效（不会崩溃），
-> 请自行测试。
-
-## 最近更新
-
-**3.4.5 — 界面与文案**
-
-- 关于页的两张卡片改为半透明，能透出背景渐变（此前是不透明白卡）；
-- 单手模式设置分「常用 / 高级」两层：默认只显示触发模式、模糊壁纸背景、下滑展开面板，
-  其余收进「显示高级参数」；收起只是隐藏，不会重置已调好的参数；
-- 三个模块的总开关统一为「启用 + 功能名」；
-- 设置页文案重写：去掉口语与营销词，摘要压到单行，术语统一。
-
-**3.4.4 — 排版修正**
-
-- 分组标题（「按键映射」「系统信息」「开发者」等）与卡片内的行文字统一到 28dp 内容线，
-  此前差 2dp，页面上会出现两条对齐线；
-- 关于页开发者卡的内边距与其它卡片对齐，姓名字号改为 20sp（title3）；
-- 版本号格式统一为 `版本名(版本号)`。
-
-**3.4.3 — 控制中心右滑修复**
-
-在控制中心 / 通知中心里从屏幕下方起手往右滑切换时，手指落点常落在单手模式触发区内。
-此前会被误判为下拉手势，拦掉系统的展开调用，导致切换动画卡住后整个面板被收起。
-现在只在确实向下拖时才让单手模式拦截，横向切换正常放行。
+界面与实现参考：[Miuix](https://github.com/compose-miuix-ui/miuix) ·
+[AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) ·
+[LiquidDemo](https://github.com/zPan2327/LiquidDemo) ·
+[KernelSU](https://github.com/tiann/KernelSU) ·
+[SonyPods](https://github.com/Mercury000/SonyPods) ·
+[libxposed API](https://github.com/libxposed/api)
 
 ## 源码与文档
 
-https://github.com/zPan2327/HyperHand
-
-详细的实现原理、真机验证报告与常见问题见源码仓库的 `docs/` 目录。
-完整更新记录见源码仓库的 `CHANGELOG.md`。
+源码：<https://github.com/zPan2327/HyperHand> ·
+使用说明：[docs/USAGE.md](https://github.com/zPan2327/HyperHand/blob/main/docs/USAGE.md) ·
+更新记录：[CHANGELOG.md](https://github.com/zPan2327/HyperHand/blob/main/CHANGELOG.md)
 
 ## License
 
-MIT
-
-如果这个项目对你有用，欢迎点个 **Star** ⭐，这是继续维护的最大动力。
+[MIT](https://github.com/zPan2327/HyperHand/blob/main/LICENSE)

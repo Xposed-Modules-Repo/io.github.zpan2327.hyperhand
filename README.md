@@ -3,6 +3,15 @@
 为 **HyperOS 3 / 4** 打造的系统增强模块：**单手模式增强、桌面快捷菜单滑选、音量键映射**。
 只改触发与交互层，不改系统文件、不替换 APK，停用模块即恢复原状。
 
+
+## 动图演示
+
+实机演示，黑点为手指触点：
+
+| 单手模式增强 | 快捷菜单滑选 |
+|---|---|
+| ![单手模式增强](screenshots/onehand-demo.gif) | ![快捷菜单滑选](screenshots/slide-demo.gif) |
+
 ## 功能
 
 - **单手模式增强**：放大底部触发区并开放自定义（默认延伸至 Dock 上沿）；自然 / 灵敏 / 防误触三档；
@@ -21,13 +30,7 @@
 |---|---|---|
 | ![概览](screenshots/overview-light.png) | ![单手模式与滑选设置](screenshots/slide-light.png) | ![新建按键映射规则](screenshots/keymap-light.png) |
 
-## 动图演示
 
-真机实录，黑点为手指触点：
-
-| 单手模式增强 | 快捷菜单滑选 |
-|---|---|
-| ![单手模式增强](screenshots/onehand-demo.gif) | ![快捷菜单滑选](screenshots/slide-demo.gif) |
 
 ## 支持环境
 
